@@ -1,7 +1,9 @@
 # AUDIOX AI – Intelligent Speech Enhancement System
 
 AUDIOX AI is a deep-learning-based speech enhancement system designed to improve the clarity of noisy speech recordings.
+
 [![LIVE DEMO](https://img.shields.io/badge/🚀_LIVE_DEMO-FF0000?style=for-the-badge&logo=streamlit&logoColor=white)](https://audioxai.streamlit.app/)
+
 ## Features
 
 - Upload noisy WAV audio files.
