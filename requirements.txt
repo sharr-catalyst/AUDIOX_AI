@@ -1,0 +1,7 @@
+streamlit
+torch
+clearvoice
+soundfile
+numpy
+matplotlib
+pandas
