@@ -1,7 +1,8 @@
-streamlit
-torch
-clearvoice
-soundfile
-numpy
-matplotlib
+streamlit==1.41.1
+torch==2.5.1
+torchaudio==2.5.1
+clearvoice==0.1.2
+soundfile==0.12.1
+numpy==1.26.4
+matplotlib==3.9.2
 pandas
