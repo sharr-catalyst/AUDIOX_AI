@@ -1,48 +1,69 @@
 # AUDIOX AI – Intelligent Speech Enhancement System
 
-## Overview
+AUDIOX AI is a deep-learning-based speech enhancement system designed to improve the clarity of noisy speech recordings.
 
-AUDIOX AI is a deep-learning-based speech enhancement system designed to improve the intelligibility and quality of noisy speech recordings.
+## Features
 
-The system uses a pretrained FRCRN_SE_16K model through the ClearVoice framework to suppress background noise and produce enhanced speech audio.
-
-## Objectives
-
-- Accept noisy speech recordings.
-- Apply deep-learning-based speech enhancement.
-- Generate enhanced WAV audio.
-- Compare noisy and enhanced recordings.
-- Visualize audio waveforms and spectrograms.
-- Provide an interactive Streamlit dashboard.
-- Support batch audio processing.
+- Upload noisy WAV audio files.
+- Enhance speech using a pretrained deep learning model.
+- Listen to the original and enhanced audio.
+- Download the enhanced WAV output.
+- Simple interactive Streamlit dashboard.
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | PyTorch |
-| Enhancement Framework | ClearVoice |
-| Model | FRCRN_SE_16K |
-| Frontend | Streamlit |
-| Audio Processing | SoundFile, NumPy |
-| Visualization | Matplotlib |
-| Development | Google Colab |
-| Version Control | GitHub |
+- Python
+- PyTorch
+- ClearVoice
+- FRCRN_SE_16K
+- Streamlit
+- NumPy
+- SoundFile
+
+## Model
+
+AUDIOX AI uses the pretrained **FRCRN_SE_16K** model through the ClearVoice framework for speech enhancement.
 
 ## Project Structure
 
-- `notebooks/` – Model experimentation and testing.
-- `src/` – Reusable audio processing modules.
-- `app/` – Streamlit frontend.
-- `assets/` – Application assets.
-- `uploads/` – Temporary input audio.
-- `outputs/` – Enhanced audio results.
+```text
+AUDIOX_AI/
+├── app/
+│   └── app.py
+├── src/
+│   └── audio_processor.py
+├── requirements.txt
+└── README.md
+```
 
-## Current Scope
+## Installation
 
-The current implementation focuses on speech enhancement. It is not a universal audio source separation system.
+Install the dependencies:
 
-## Development Status
+```bash
+pip install -r requirements.txt
+```
 
-Under development.
+## Run the Application
+
+From the project root directory:
+
+```bash
+streamlit run app/app.py
+```
+
+## Input
+
+- WAV audio files containing noisy speech.
+
+## Output
+
+- Enhanced WAV audio files.
+
+## Project Scope
+
+Academic project focused on deep-learning-based speech enhancement using a pretrained model.
+
+---
+
+**AUDIOX AI – Intelligent Speech Enhancement System**
