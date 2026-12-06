@@ -31,10 +31,12 @@ AUDIOX AI uses the pretrained **FRCRN_SE_16K** model through the ClearVoice fram
 ```text
 AUDIOX_AI/
 ├── app/
-│   └── app.py
+│   └── app.py                  # Updated Streamlit UI (waveforms, spectrograms, session state)
 ├── src/
-│   └── audio_processor.py
-├── requirements.txt
+│   ├── __init__.py             # Optional package marker
+│   ├── audio_processor.py      # Existing ClearVoice speech enhancement logic
+│   └── visualizer.py           # New waveform & spectrogram rendering module
+├── requirements.txt            # Add matplotlib, numpy, soundfile
 └── README.md
 ```
 
