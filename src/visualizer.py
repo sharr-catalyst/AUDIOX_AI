@@ -3,7 +3,6 @@ import wave
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-from matplotlib.colors import LinearSegmentedColormap
 
 try:
     import soundfile as sf
@@ -20,17 +19,6 @@ PALETTE = {
     "ink_black": "#0D0D0D",
     "enhanced_green": "#16A34A",
 }
-
-SPECTROGRAM_CMAP = LinearSegmentedColormap.from_list(
-    "audiox_spec",
-    [
-        PALETTE["ink_black"],
-        PALETTE["deep_navy"],
-        PALETTE["royal_blue"],
-        PALETTE["sky_blue"],
-        PALETTE["yellow"],
-    ],
-)
 
 CANDIDATE_FONT_FILES = [
     Path("assets/SchibstedGrotesk-Regular.ttf"),
@@ -203,72 +191,5 @@ def render_waveforms(
         )
 
     axes[-1].set_xlabel("Time (s)", fontsize=9, color=PALETTE["ink_black"])
-    fig.tight_layout()
-    return fig
-
-
-def render_spectrograms(
-    orig_samples: np.ndarray,
-    orig_sr: int,
-    enh_samples: np.ndarray | None = None,
-    enh_sr: int | None = None,
-):
-    has_enh = enh_samples is not None and enh_samples.size > 0 and (enh_sr or 0) > 0
-    cols = 2 if has_enh else 1
-
-    fig, axes = plt.subplots(
-        1,
-        cols,
-        figsize=(11, 3.8),
-        sharey=True,
-        facecolor=PALETTE["ink_black"],
-    )
-    if cols == 1:
-        axes = [axes]
-
-    signals = [(orig_samples, orig_sr)] + ([(enh_samples, enh_sr)] if has_enh else [])
-    spec_data = []
-
-    for samples, sr in signals:
-        nfft = min(1024, max(128, 1 << int(np.floor(np.log2(max(samples.size, 128))))))
-        noverlap = nfft // 2
-        pxx, freqs, bins, _ = plt.mlab.specgram(samples, NFFT=nfft, Fs=sr, noverlap=noverlap)
-        db = 10.0 * np.log10(np.maximum(pxx, 1e-12))
-        spec_data.append((db, freqs / 1000.0, bins))
-
-    vmax = max(float(np.percentile(item[0], 99)) for item in spec_data)
-    vmin = max(
-        vmax - 65.0,
-        min(float(np.percentile(item[0], 5)) for item in spec_data),
-    )
-
-    titles = ["Original Spectrogram"] + (["Enhanced Spectrogram"] if has_enh else [])
-    last_mesh = None
-
-    for idx, (ax, (db, freqs_khz, bins), title) in enumerate(zip(axes, spec_data, titles)):
-        ax.set_facecolor(PALETTE["ink_black"])
-        last_mesh = ax.pcolormesh(
-            bins,
-            freqs_khz,
-            db,
-            shading="gouraud",
-            cmap=SPECTROGRAM_CMAP,
-            vmin=vmin,
-            vmax=vmax,
-        )
-        ax.set_title(title, color="#FFFFFF", fontsize=10, pad=8)
-        ax.set_xlabel("Time, seconds", color="#FFFFFF", fontsize=9)
-        if idx == 0:
-            ax.set_ylabel("Frequency, kHz", color="#FFFFFF", fontsize=9)
-        ax.tick_params(colors="#FFFFFF", labelsize=8)
-        for spine in ax.spines.values():
-            spine.set_color(PALETTE["royal_blue"])
-            spine.set_linewidth(0.8)
-
-    cbar = fig.colorbar(last_mesh, ax=axes, pad=0.02, aspect=22)
-    cbar.set_label("Amplitude, dB", color="#FFFFFF", fontsize=9)
-    cbar.ax.yaxis.set_tick_params(color="#FFFFFF", labelsize=8)
-    plt.setp(plt.getp(cbar.ax.axes, "yticklabels"), color="#FFFFFF")
-
     fig.tight_layout()
     return fig
