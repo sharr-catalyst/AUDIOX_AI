@@ -5,7 +5,6 @@ import tempfile
 import matplotlib.pyplot as plt
 import streamlit as st
 
-# Make the project root accessible
 PROJECT_ROOT = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
 )
@@ -30,6 +29,38 @@ st.markdown(
     <style>
         html, body, [class*="css"] {{
             font-family: "{FONT_FAMILY}", "DejaVu Sans", sans-serif;
+            background-color: #0D0D0D;
+            color: #FFFFFF;
+        }}
+        .stApp {{
+            background-color: #0D0D0D;
+            color: #FFFFFF;
+        }}
+        div[data-testid="stAlert"] {{
+            background-color: #030A8C;
+            border: 1px solid #0756F2;
+            color: #FFFFFF;
+            border-radius: 8px;
+        }}
+        div.stButton > button,
+        div[data-testid="stDownloadButton"] > button {{
+            background-color: #0756F2;
+            color: #FFFFFF;
+            border: 1px solid #0785F2;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.15s ease-in-out;
+        }}
+        div.stButton > button:hover,
+        div[data-testid="stDownloadButton"] > button:hover {{
+            background-color: #0785F2;
+            border-color: #D9CC1A;
+            color: #0D0D0D;
+        }}
+        section[data-testid="stFileUploaderDropzone"] {{
+            background-color: #121629;
+            border: 1px dashed #0785F2;
+            border-radius: 8px;
         }}
     </style>
     """,
@@ -56,7 +87,6 @@ def load_processor():
     return AudioProcessor()
 
 
-# Keep enhanced output in session_state so plots and downloads persist across reruns
 st.session_state.setdefault("enhanced_audio", None)
 st.session_state.setdefault("enhanced_source_name", None)
 
@@ -119,7 +149,6 @@ if uploaded_file is not None:
             use_container_width=True
         )
 
-    # Render Waveforms from temp files safely
     with tempfile.TemporaryDirectory() as viz_dir:
         orig_viz_path = os.path.join(viz_dir, "orig.wav")
         with open(orig_viz_path, "wb") as f:
