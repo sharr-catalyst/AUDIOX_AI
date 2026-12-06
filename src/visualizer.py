@@ -148,35 +148,39 @@ def render_waveforms(
         figsize=(10, 4.2 if has_enh else 2.4),
         sharex=True,
         sharey=True,
-        facecolor="#FFFFFF",
+        facecolor=PALETTE["ink_black"],
     )
     if rows == 1:
         axes = [axes]
 
     def _draw_trace(ax, t, lo, hi, color, label):
-        ax.set_facecolor("#F8FAFC")
-        ax.fill_between(t, lo, hi, color=color, alpha=0.88, linewidth=0.6, label=label)
-        ax.axhline(0, color=PALETTE["royal_blue"], alpha=0.25, linewidth=0.7)
+        ax.set_facecolor("#121629")
+        ax.fill_between(t, lo, hi, color=color, alpha=0.92, linewidth=0.6, label=label)
+        ax.axhline(0, color=PALETTE["sky_blue"], alpha=0.4, linewidth=0.7)
         ax.set_xlim(0.0, max(max_time, 0.1))
         ax.set_ylim(-max_amp * 1.08, max_amp * 1.08)
-        ax.set_ylabel("Amplitude", fontsize=9, color=PALETTE["ink_black"])
-        ax.tick_params(colors=PALETTE["ink_black"], labelsize=8)
+        ax.set_ylabel("Amplitude", fontsize=9, color="#FFFFFF")
+        ax.tick_params(colors="#FFFFFF", labelsize=8)
         ax.legend(
             loc="upper right",
             frameon=True,
-            facecolor="#FFFFFF",
-            edgecolor="#E2E8F0",
+            facecolor=PALETTE["ink_black"],
+            edgecolor=PALETTE["royal_blue"],
+            labelcolor="#FFFFFF",
             fontsize=8,
         )
         for spine in ("top", "right"):
             ax.spines[spine].set_visible(False)
+        for spine in ("bottom", "left"):
+            ax.spines[spine].set_color(PALETTE["royal_blue"])
+            ax.spines[spine].set_linewidth(0.8)
 
     _draw_trace(
         axes[0],
         orig_t,
         orig_min,
         orig_max,
-        PALETTE["ink_black"],
+        PALETTE["yellow"],
         "Original (Before Enhancement)",
     )
 
@@ -190,6 +194,6 @@ def render_waveforms(
             "Enhanced (After Enhancement)",
         )
 
-    axes[-1].set_xlabel("Time (s)", fontsize=9, color=PALETTE["ink_black"])
+    axes[-1].set_xlabel("Time (s)", fontsize=9, color="#FFFFFF")
     fig.tight_layout()
     return fig
